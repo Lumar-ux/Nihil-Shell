@@ -257,7 +257,7 @@ in
 
 			bind =
 			[
-				(bind "SUPER + Super_L" (exec "kitty"))
+				(bind "SUPER + Return" (exec "kitty"))
 				(bind "SUPER + Space" (exec "nihil-ipc drawers toggle launcher"))
 				(bind "SUPER + D" (exec "nihil-ipc drawers toggle dashboard"))
 				(bind "SUPER + P" (exec "nihil-ipc drawers toggle panel"))
