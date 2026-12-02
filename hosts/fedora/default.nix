@@ -21,6 +21,15 @@
 		pkgs.nerd-fonts.hack
 	];
 
+	# uwsm starts Hyprland as a systemd user unit, with the user manager's
+	# PATH (/usr/local/bin:/usr/bin): no login shell runs, so neither
+	# /etc/profile.d/nix.sh nor ~/.bashrc add their directories, and every
+	# bind that runs a Nix program (nihil-ipc, osd-*, zen-beta...) or
+	# ~/.local/bin/kitty fails silently. uwsm sources this before starting
+	# the compositor and passes the result to the session's services too.
+	xdg.configFile."uwsm/env".text =
+		"export PATH=\"$HOME/.local/bin:$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH\"\n";
+
 	# systemctl, journalctl, hyprctl, uwsm and hyprlock from /usr/bin.
 	nihil.platform = "fedora";
 
